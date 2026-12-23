@@ -1,0 +1,1119 @@
+/* =====================================================================
+   DARSHAN & RIDDHI — BLUSH SATIN RIBBON WEDDING INVITATION
+   Faithful theme, palette, typography & continuous diamond-ring journey
+   ===================================================================== */
+
+:root {
+  --blush-deep: #dfa095;
+  --blush-mid: #f2b7ac;
+  --blush-soft: #f9d8d1;
+  --blush-venue: #fce6e1;
+  --blush-pale: #fdf0ed;
+  --cream-bg: #fdfaf6;
+  --cream-card: #fffdf9;
+  --cream-warm: #f6ede2;
+  --gold-bright: #f7e19c;
+  --gold-mid: #d9a441;
+  --gold-deep: #b37c21;
+  --rosewood: #8e4a47;
+  --rosewood-dark: #743936;
+  --rosewood-soft: #a96d68;
+  --divider-rose: rgba(142, 74, 71, 0.22);
+
+  --shell-max: 440px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: #f5dfda;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--rosewood);
+  background: #f5dfda;
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+body.is-sealed {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+/* Soft ambient backdrop visible on desktop sides */
+.desktop-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255, 240, 236, 0.85), transparent 50%),
+    radial-gradient(circle at 84% 78%, rgba(242, 183, 172, 0.45), transparent 55%),
+    linear-gradient(155deg, #f8e7e2 0%, #efd2cc 52%, #f6e3de 100%);
+  pointer-events: none;
+}
+
+/* Mobile-proportioned seamless invitation frame */
+.invite-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--shell-max);
+  min-height: 100vh;
+  background: var(--cream-bg);
+  box-shadow: 0 24px 80px rgba(120, 62, 57, 0.22);
+  overflow-x: clip;
+}
+
+/* =====================================================================
+   PERSISTENT TRAVELING DIAMOND RING
+   Positioned dynamically via JS relative to viewport / scroll progress
+   ===================================================================== */
+.traveling-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 78px;
+  height: 96px;
+  z-index: 90;
+  pointer-events: none;
+  transform: translate3d(-9999px, -9999px, 0);
+  transform-origin: center center;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 6px 10px rgba(95, 42, 38, 0.16));
+}
+
+.traveling-ring .ring-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.traveling-ring.is-idle-float .ring-svg {
+  animation: gentleRingFloat 3.4s ease-in-out infinite;
+}
+
+@keyframes gentleRingFloat {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-4px) rotate(1.5deg); }
+}
+
+.ring-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: diamondTwinkle 2.4s ease-in-out infinite;
+}
+.ring-sparkle.sparkle-2 { animation-delay: 0.75s; }
+.ring-sparkle.sparkle-3 { animation-delay: 1.45s; }
+
+@keyframes diamondTwinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.55) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.22) rotate(18deg); }
+}
+
+/* =====================================================================
+   STAGE 1: FULL-SCREEN BLUSH SATIN PLEATED COVER + GOLD WAX SEAL
+   ===================================================================== */
+.cover-overlay {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--shell-max);
+  height: 100dvh;
+  z-index: 80;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+}
+
+.cover-overlay.is-opening {
+  pointer-events: none;
+}
+
+.cover-overlay.is-opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cover-fabric {
+  position: absolute;
+  inset: 0;
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.15s ease;
+  will-change: transform, opacity;
+}
+
+.cover-overlay.is-opening .cover-fabric {
+  transform: scale(1.16);
+  opacity: 0;
+}
+
+.cover-fabric-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  /* Warm slightly richer rose-peach blush match to reference video */
+  filter: saturate(1.18) brightness(0.99) contrast(1.03);
+}
+
+/* Only shown if cover_satin_pleats.jpg fails to load */
+.cover-procedural-canvas,
+.cover-center-ribbon {
+  display: none;
+}
+
+.cover-seal-btn {
+  position: relative;
+  z-index: 85;
+  width: 146px;
+  height: 146px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+}
+
+.cover-seal-btn:hover {
+  transform: scale(1.045);
+}
+
+.cover-seal-btn:active {
+  transform: scale(0.96);
+}
+
+.cover-overlay.is-opening .cover-seal-btn {
+  transform: scale(1.18);
+  opacity: 0;
+}
+
+.wax-seal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 12px 22px rgba(112, 54, 42, 0.32)) brightness(1.04) saturate(1.12);
+}
+
+.seal-pulse-ring {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 244, 198, 0.72);
+  animation: sealPulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sealPulse {
+  0% { transform: scale(0.94); opacity: 0.75; }
+  70% { transform: scale(1.22); opacity: 0; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+.cover-hint {
+  position: absolute;
+  bottom: max(36px, env(safe-area-inset-bottom, 36px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 84;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #7d403b;
+  background: rgba(255, 248, 245, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 6px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  animation: hintBreath 2.6s ease-in-out infinite;
+  transition: opacity 0.45s ease;
+}
+
+.cover-overlay.is-opening .cover-hint {
+  opacity: 0;
+}
+
+@keyframes hintBreath {
+  0%, 100% { opacity: 0.75; transform: translateX(-50%) translateY(0); }
+  50% { opacity: 1; transform: translateX(-50%) translateY(-3px); }
+}
+
+/* =====================================================================
+   SECTION 1: HERO BLUSH SATIN + SCALLOPED CREAM MEDALLION
+   ===================================================================== */
+.invite-main {
+  position: relative;
+  width: 100%;
+  background: var(--cream-bg);
+}
+
+.section-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  max-height: 920px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 40px 18px 64px;
+}
+
+.hero-satin-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-satin-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+  filter: saturate(1.16) brightness(1.01) contrast(1.01);
+}
+
+.hero-procedural-canvas {
+  display: none;
+}
+
+.hero-satin-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(255, 248, 245, 0.14) 0%, rgba(242, 183, 172, 0.25) 100%),
+    linear-gradient(180deg, rgba(255, 244, 240, 0.12) 0%, transparent 20%, transparent 82%, rgba(253, 250, 246, 0.38) 100%);
+}
+
+/* Scalloped Cream Medallion Card */
+.medallion-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(352px, 90vw);
+  aspect-ratio: 360 / 430;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(0.84) translateY(14px);
+  opacity: 0;
+  transition: transform 1.15s cubic-bezier(0.2, 0.92, 0.26, 1) 0.18s, opacity 0.95s ease 0.16s;
+}
+
+body.is-revealed .medallion-wrap {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.medallion-outer-pleats {
+  position: absolute;
+  inset: 0;
+}
+
+.medallion-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.medallion-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 20px 26px 26px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Dedicated breathing room where the diamond ring gently rests on reveal */
+.hero-ring-anchor {
+  width: 68px;
+  height: 76px;
+  margin-top: -18px;
+  margin-bottom: 4px;
+}
+
+.couple-script {
+  font-family: 'Pinyon Script', 'Alex Brush', 'French Script MT', 'Kunstler Script', 'Snell Roundhand', 'Apple Chancery', cursive;
+  font-weight: 400;
+  font-size: clamp(48px, 13.5vw, 60px);
+  line-height: 0.96;
+  color: var(--rosewood);
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  margin-bottom: 18px;
+}
+
+.couple-script .name-line {
+  display: inline-block;
+}
+
+.couple-script .name-amp {
+  font-size: 0.78em;
+  color: #a15e59;
+  margin: 0 2px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* 3D Folded Blush Satin Ribbon Date Banner */
+.ribbon-banner-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.ribbon-banner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 6px 10px rgba(154, 88, 79, 0.24));
+}
+
+.ribbon-body {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  padding: 10px 30px;
+  min-width: 186px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fae0d9 0%, #f1b6aa 45%, #e7a094 78%, #f6cfc6 100%);
+  border-top: 1px solid rgba(255, 245, 242, 0.88);
+  border-bottom: 1px solid rgba(196, 128, 117, 0.55);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 6px rgba(176, 102, 92, 0.22);
+}
+
+.ribbon-date {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 23px;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  color: #7c3f3b;
+  white-space: nowrap;
+}
+
+.ribbon-tail {
+  position: relative;
+  z-index: 1;
+  width: 34px;
+  height: 36px;
+  background: linear-gradient(180deg, #e59f93 0%, #f2bbb0 55%, #d68e82 100%);
+  top: 5px;
+}
+
+.ribbon-tail-left {
+  margin-right: -12px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 34% 50%);
+  transform: rotate(-5deg);
+}
+
+.ribbon-tail-right {
+  margin-left: -12px;
+  clip-path: polygon(0 0, 100% 0, 66% 50%, 100% 100%, 0 100%);
+  transform: rotate(5deg);
+}
+
+.ribbon-year {
+  margin-top: 10px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.36em;
+  color: var(--rosewood-soft);
+  padding-left: 0.36em;
+}
+
+/* Subtle floating scroll cue */
+.scroll-cue {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #7e443f;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+}
+
+.scroll-cue.is-visible {
+  opacity: 0.85;
+  animation: scrollBob 2.2s ease-in-out infinite;
+}
+
+@keyframes scrollBob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* =====================================================================
+   SECTION 2: UNFURLING CREAM SILK SPIRAL RIBBON
+   ===================================================================== */
+.section-ribbon {
+  position: relative;
+  width: 100%;
+  background: var(--cream-bg);
+  overflow: hidden;
+  padding-bottom: 10px;
+}
+
+/* Soft trailing blush satin edge directly beneath the hero section (matches video frame 3-4) */
+.ribbon-top-blush {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(
+    180deg,
+    #f5c0b6 0%,
+    #f4bdb2 58%,
+    #fae1db 88%,
+    rgba(253, 250, 246, 0) 100%
+  );
+  margin-bottom: -140px;
+  z-index: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 68% 82%, 35% 75%, 0 85%);
+}
+
+.spiral-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 820px;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.spiral-ribbon-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.spiral-procedural-canvas {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+
+.spiral-stage.use-procedural .spiral-ribbon-img {
+  display: none;
+}
+.spiral-stage.use-procedural .spiral-procedural-canvas {
+  display: block;
+}
+
+/* =====================================================================
+   SECTION 3: REACHING HANDS + "NOT NOW!!!"
+   ===================================================================== */
+.section-hands {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  background: linear-gradient(180deg, var(--cream-bg) 0%, #ffffff 18%, #ffffff 88%, #fef9f7 100%);
+  padding: 58px 0 86px;
+  overflow: hidden;
+}
+
+.hands-stage {
+  position: relative;
+  width: 100%;
+  height: 225px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hands-pair-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Split left and right halves of reaching_hands.jpg so each hand gently glides inward on scroll! */
+.hand-half {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.hand-left-wrap {
+  clip-path: inset(0 50% 0 0);
+}
+
+.hand-right-wrap {
+  clip-path: inset(0 0 0 50%);
+}
+
+.hands-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+/* Exact fingertip target where the traveling diamond ring lands */
+.hands-ring-anchor {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Playful "NOT NOW!!!" reveal */
+.not-now-wrap {
+  text-align: center;
+  margin-top: 26px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.not-now-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 29px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--rosewood);
+  opacity: 0;
+  transform: translateY(14px) scale(0.92);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.not-now-wrap.is-visible .not-now-text {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* =====================================================================
+   SECTION 4: HARLEQUIN BLUSH DIAMOND WALLPAPER & SCHEDULE CLOUD CARD
+   ===================================================================== */
+.section-schedule {
+  position: relative;
+  width: 100%;
+  padding: 46px 18px 54px;
+  overflow: hidden;
+  background-color: #f8cfc7;
+}
+
+/* Exact alternating Blush & Ivory Harlequin Diamond Wallpaper */
+.harlequin-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #fcedea;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='96' viewBox='0 0 64 96'%3E%3Crect width='64' height='96' fill='%23fcedea'/%3E%3Cpolygon points='32,0 64,48 32,96 0,48' fill='%23f4bfb5'/%3E%3Cpolygon points='32,0 64,48 32,48' fill='%23f2b8ad' opacity='0.35'/%3E%3C/svg%3E");
+  background-size: 54px 80px;
+  background-repeat: repeat;
+}
+
+/* Cloud / Scalloped Cream Schedule Plaque */
+.schedule-cloud-card {
+  position: relative;
+  z-index: 2;
+  background: radial-gradient(circle at 50% 20%, #fffefb 0%, #fcf6ef 70%, #f7ece1 100%);
+  border-radius: 78px 78px 72px 72px / 46px 46px 44px 44px;
+  padding: 36px 20px 40px 18px;
+  box-shadow:
+    0 18px 40px rgba(143, 74, 67, 0.22),
+    0 2px 0 3px #f6e7cf,
+    0 0 0 1.5px rgba(217, 164, 65, 0.55);
+  border: 2px solid #ecd49d;
+}
+
+.cloud-card-rim {
+  position: absolute;
+  inset: 8px;
+  border-radius: 70px 70px 64px 64px / 38px 38px 36px 36px;
+  border: 1px solid rgba(218, 174, 96, 0.32);
+  pointer-events: none;
+}
+
+.schedule-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.script-heading {
+  font-family: 'Pinyon Script', 'Alex Brush', 'French Script MT', 'Kunstler Script', 'Snell Roundhand', 'Apple Chancery', cursive;
+  font-size: 62px;
+  font-weight: 400;
+  line-height: 0.92;
+  color: var(--rosewood);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+.ribbon-flourish {
+  width: 210px;
+  height: 22px;
+  margin: -4px auto 0;
+  display: block;
+}
+
+/* Schedule Vertical Timeline */
+.schedule-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+/* Twisting Blush Satin Ribbon behind the gold pearls */
+.twisting-ribbon-svg {
+  position: absolute;
+  left: 74px;
+  top: 10px;
+  bottom: 10px;
+  width: 38px;
+  height: calc(100% - 20px);
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px rgba(154, 88, 79, 0.16));
+}
+
+.schedule-row {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 74px 38px 1fr;
+  align-items: center;
+  min-height: 82px;
+  transition: transform 0.35s ease;
+}
+
+.schedule-row.is-active .event-medallion {
+  transform: scale(1.06);
+  box-shadow:
+    0 8px 18px rgba(183, 124, 52, 0.28),
+    0 0 0 2px #f6e09a;
+}
+
+.schedule-row.is-active .event-pearl {
+  transform: scale(1.22);
+  box-shadow:
+    0 0 0 4px rgba(244, 212, 128, 0.45),
+    0 2px 6px rgba(133, 84, 24, 0.35);
+}
+
+/* Circular Gold-Rimmed Watercolor Medallion */
+.event-medallion {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #e4c17a;
+  box-shadow:
+    inset 0 0 0 2px #fffaf0,
+    0 6px 14px rgba(145, 86, 74, 0.14);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+}
+
+.event-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.16);
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.schedule-row[data-event-index="0"] .event-icon-img { transform: scale(1.18); }
+.schedule-row[data-event-index="1"] .event-icon-img { transform: scale(1.36) translateY(-1px); }
+.schedule-row[data-event-index="2"] .event-icon-img { transform: scale(1.22) translateY(2px); }
+.schedule-row[data-event-index="3"] .event-icon-img { transform: scale(1.15); }
+.schedule-row[data-event-index="4"] .event-icon-img { transform: scale(1.22); }
+.schedule-row[data-event-index="5"] .event-icon-img { transform: scale(1.28) translateY(2px); }
+
+/* Glowing 3D Gold Pearl Bead on the Ribbon */
+.event-pearl {
+  justify-self: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 32%, #fff8cf 0%, #f1ca6a 42%, #be8425 90%, #8e5e12 100%);
+  border: 1px solid rgba(255, 249, 214, 0.8);
+  box-shadow: 0 2px 5px rgba(126, 72, 20, 0.32);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Event Copy with Hairline Rosewood Divider */
+.event-text {
+  padding: 10px 4px 10px 6px;
+  border-bottom: 1px solid var(--divider-rose);
+}
+
+.schedule-row:last-child .event-text {
+  border-bottom: none;
+}
+
+.event-main-line {
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--rosewood-dark);
+  line-height: 1.24;
+  white-space: nowrap;
+}
+
+.event-main-line .event-time {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.event-main-line .dot {
+  color: #c28a80;
+  margin: 0 3px;
+}
+
+.event-main-line .event-name {
+  font-weight: 500;
+}
+
+.event-sub-line {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--rosewood-soft);
+  margin-top: 2px;
+  letter-spacing: 0.02em;
+}
+
+/* =====================================================================
+   SECTION 5: EMBOSSED ARCHES, FINAL WAX SEAL & WATERCOLOR VENUE
+   ===================================================================== */
+.section-venue {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #fae2dc 0%, #f8dfda 35%, #f7dad3 100%);
+  padding: 58px 18px 128px;
+  text-align: center;
+  overflow: hidden;
+  min-height: 670px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Concentric Blind-Letterpress Embossed Blush Arches framing the seal & estate */
+.venue-arches {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92%;
+  height: 360px;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 100%);
+}
+
+.emboss-arch {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  border-radius: 999px 999px 0 0;
+  border-style: solid;
+  border-bottom: none;
+}
+
+.arch-outer {
+  width: 100%;
+  height: 350px;
+  border-width: 9px;
+  border-color: rgba(255, 246, 244, 0.62);
+  box-shadow:
+    inset 0 2px 6px rgba(190, 120, 112, 0.16),
+    0 -2px 4px rgba(255, 255, 255, 0.65);
+}
+
+.arch-middle {
+  width: 82%;
+  height: 312px;
+  border-width: 2.5px;
+  border-color: rgba(214, 152, 143, 0.36);
+}
+
+.arch-inner {
+  width: 68%;
+  height: 274px;
+  border-width: 1.5px;
+  border-color: rgba(255, 250, 248, 0.78);
+}
+
+/* Waiting Final Gold Wax Seal */
+.venue-seal-wrap {
+  position: relative;
+  z-index: 3;
+  width: 132px;
+  height: 132px;
+  margin-top: 12px;
+  margin-bottom: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.venue-seal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 10px 22px rgba(128, 69, 55, 0.28)) brightness(1.03) saturate(1.1);
+}
+
+.final-seal-glow {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 232, 148, 0.72) 0%, rgba(255, 232, 148, 0) 68%);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.6s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.venue-seal-wrap.is-stamped .final-seal-glow {
+  opacity: 1;
+  transform: scale(1.26);
+}
+
+/* Watercolor Estate Facade */
+.venue-estate-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 392px;
+  margin: 0 auto 6px;
+}
+
+.venue-estate-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Venue Caption */
+.venue-caption {
+  position: relative;
+  z-index: 3;
+  margin-top: -8px;
+  padding: 0 12px;
+}
+
+.venue-script {
+  font-size: 60px;
+  color: var(--rosewood);
+}
+
+.venue-flourish {
+  width: 175px;
+  height: 18px;
+  margin: -5px auto 8px;
+}
+
+.venue-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--rosewood-dark);
+  line-height: 1.18;
+}
+
+.venue-address {
+  margin-top: 6px;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  color: var(--rosewood-soft);
+}
+
+.venue-map-link {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--rosewood);
+  border-bottom: 1px solid rgba(142, 74, 71, 0.45);
+  transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.venue-map-link:hover {
+  color: #5e2926;
+  border-color: #5e2926;
+  transform: translateY(-1px);
+}
+
+/* Sweeping Bottom Blush Silk Satin Wave */
+.venue-bottom-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 108px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.bottom-wave-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Discreet Replay Tour Button (matches blush/rosewood palette) */
+.replay-tour-btn {
+  position: fixed;
+  right: max(16px, calc(50% - var(--shell-max) / 2 + 16px));
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(142, 74, 71, 0.28);
+  background: rgba(255, 249, 246, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--rosewood);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(120, 62, 57, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.45s ease, transform 0.45s ease, background 0.2s ease;
+}
+
+.replay-tour-btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.replay-tour-btn:hover {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.replay-tour-btn:active {
+  transform: scale(0.95);
+}
+
+/* Mobile perfection */
+@media (max-width: 480px) {
+  .desktop-bg {
+    display: none;
+  }
+  .invite-shell {
+    box-shadow: none;
+    max-width: 100%;
+  }
+  .cover-overlay {
+    max-width: 100%;
+  }
+  .schedule-cloud-card {
+    padding: 32px 14px 36px 12px;
+  }
+  .schedule-row {
+    grid-template-columns: 64px 32px 1fr;
+    min-height: 76px;
+  }
+  .twisting-ribbon-svg {
+    left: 64px;
+    width: 32px;
+  }
+  .event-medallion {
+    width: 62px;
+    height: 62px;
+  }
+  .event-main-line {
+    font-size: 15.2px;
+  }
+}
+
+/* Respect reduced motion preferences gracefully */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .seal-pulse-ring,
+  .ring-sparkle,
+  .traveling-ring.is-idle-float .ring-svg,
+  .scroll-cue.is-visible {
+    animation: none;
+  }
+}
